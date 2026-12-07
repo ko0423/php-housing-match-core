@@ -6,7 +6,7 @@ ini_set('display_errors', 1);
 $host = "127.0.0.1"; 
 $user = "root";
 $pass = "";
-$db = "project"; // 統一連向 rental_system
+$db = "rental_system"; // 統一連向 rental_system
 
 $conn = new mysqli($host, $user, $pass, $db);
 if ($conn->connect_error) {
@@ -51,7 +51,7 @@ $house_query = $conn->query("SELECT id, title FROM houses WHERE title IS NOT NUL
     <title>撰寫評價與續租建議</title>
     <style>
         body { font-family: "Microsoft JhengHei", sans-serif; background-color: #f8f9fa; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-        .container { width: 100%; max-width: 500px; background: #ffffff; padding: 40px 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 20px; }
+        .container { width: 100%; max-width: 500px; background: #ffffff; padding: 40px 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 20px; box-sizing: border-box; }
         h1 { text-align: center; font-size: 22px; color: #333; margin-bottom: 25px; }
         .form-group { margin-bottom: 18px; }
         label { font-size: 15px; font-weight: 600; color: #333; display: block; margin-bottom: 8px; }
@@ -59,10 +59,10 @@ $house_query = $conn->query("SELECT id, title FROM houses WHERE title IS NOT NUL
         .radio-group { display: flex; gap: 20px; margin-top: 10px; }
         .btn { width: 100%; padding: 14px; margin-top: 15px; font-size: 16px; color: #fff; background-color: #ff7f50; border: none; border-radius: 6px; cursor: pointer; transition: 0.2s; }
         .btn:hover { background-color: #ff6633; }
-        .back-btn { display: inline-block; margin-top: 20px; font-size: 14px; color: #ff7f50; text-decoration: none; }
     </style>
 </head>
 <body>
+<?php include __DIR__ . '/nav.php'; ?>
 
 <div class="container">
     <h1>📝 撰寫評價與續租建議</h1>
@@ -116,7 +116,6 @@ $house_query = $conn->query("SELECT id, title FROM houses WHERE title IS NOT NUL
         <button type="submit" class="btn">提交真實評價</button>
     </form>
 
-    <a href="live.php" class="back-btn">← 返回上一頁</a>
 </div>
 
 </body>

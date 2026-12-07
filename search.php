@@ -31,7 +31,6 @@
         .map-btn:hover { background: #e66a3e; }
         .senior-btn { margin-top: 10px; text-align: center; background: #5fcf80; color: white; padding: 10px; border-radius: 5px; font-size: 13px; font-weight: bold; cursor: pointer; border: none; transition: 0.2s; }
         .senior-btn:hover { background: #4bb86c; }
-        .back-btn { display: inline-block; margin-top: 20px; font-size: 14px; color: #ff7f50; text-decoration: none; }
 
         /* Modal 通用樣式 */
         .modal-overlay { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); }
@@ -46,6 +45,7 @@
     </style>
 </head>
 <body>
+<?php include __DIR__ . '/nav.php'; ?>
 
 <div class="container">
     <h1>房源決策分析</h1>
@@ -67,7 +67,6 @@
     <h2 id="result-title" style="font-size: 18px; color: #333;">最符合房源推薦</h2>
     <div class="house-grid" id="house-list"></div>
 
-    <a href="live.php" class="back-btn">← 返回上一頁</a>
 </div>
 
 <div id="mapModal" class="modal-overlay">
@@ -126,7 +125,7 @@ const houses = [
         name: "聯合天地",
         price: 5200,
         trans: 10,
-        safe: 7,
+        safe: 7,    
         equip: 7,
         life: 9,
         sun: 6,

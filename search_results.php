@@ -6,7 +6,7 @@ ini_set('display_errors', 1);
 $host = "127.0.0.1:3306"; 
 $user = "root";
 $pass = "";
-$db   = "project"; 
+$db   = "rental_system"; // 與其他「住」頁面統一使用 rental_system 
 
 $conn = new mysqli($host, $user, $pass);
 if ($conn->connect_error) { die("❌ 伺服器連線失敗: " . $conn->connect_error); }
@@ -67,8 +67,6 @@ if ($result && $result->num_rows > 0) {
         .details { color: #666; font-size: 0.95em; margin-top: 10px; line-height: 1.6; }
         .btn-group { margin-top: 15px; display: flex; gap: 10px; width: 100%; }
         .btn { flex: 1; text-align: center; text-decoration: none; padding: 12px; border-radius: 6px; font-size: 14px; cursor: pointer; border: none; color: white; font-weight: bold; }
-        .btn-map { background: #aaa; transition: 0.3s; }
-        .btn-map:hover { background: #888; }
         .btn-info { background: #5fcf80; transition: 0.3s; }
         .btn-info:hover { background: #4bb86c; }
         .review-item { border-bottom: 1px solid #eee; padding: 15px 0; }
@@ -77,6 +75,7 @@ if ($result && $result->num_rows > 0) {
     </style>
 </head>
 <body>
+<?php include __DIR__ . '/nav.php'; ?>
 
 <div class="container">
     <h2>🎯 SMART ROC 房源決策分析</h2>
@@ -113,7 +112,6 @@ if ($result && $result->num_rows > 0) {
                 </div>
 
                 <div class="btn-group">
-                    <a href="live.php" class="btn btn-map">🗺️ 返回選單</a>
                     <button class="btn btn-info" onclick="openReviews('<?php echo $h['id']; ?>', '<?php echo htmlspecialchars(addslashes($h['title'])); ?>', '<?php echo htmlspecialchars(addslashes($h['description'])); ?>')">💬 學長姐心得</button>
                 </div>
             </div>
